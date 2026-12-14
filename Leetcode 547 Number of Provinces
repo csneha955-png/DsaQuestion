@@ -1,0 +1,36 @@
+class Solution {
+public:
+    vector<vector<int>>graph;
+    vector<int>vis;
+    void solve(int k){
+        for(int i=0;i<graph[k].size();i++){
+            if(vis[graph[k][i]]==-1){
+                vis[graph[k][i]]=1;
+                solve(graph[k][i]);
+            }
+        }
+    }
+    int findCircleNum(vector<vector<int>>& isConnected) {
+        int n=isConnected.size();
+         graph.resize(n);
+        vis.resize(n,-1);
+        graph.resize(n);
+        vis.resize(n);
+        int cnt=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<isConnected[i].size();j++){
+                if(isConnected[i][j]==1 && i!=j){
+                    graph[i].push_back(j);
+                }
+            }
+        }
+        for(int i=0;i<n;i++){
+            if(vis[i]==-1){
+                vis[i]=1;
+                solve(i);
+                cnt++;
+            }
+        }
+        return cnt;
+    }
+};
