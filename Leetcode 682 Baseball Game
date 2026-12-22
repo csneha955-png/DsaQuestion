@@ -1,0 +1,37 @@
+class Solution {
+public:
+    int calPoints(vector<string>& operations) {
+        stack<string>st;
+        int n=operations.size();
+        for(int i=0;i<n;i++){
+            if(operations[i]=="+"){
+                string t=st.top();
+                st.pop();
+                string a=st.top();
+                int sum=stoi(t)+stoi(a);
+                string sm=to_string(sum);
+                st.push(t);
+                st.push(sm);
+            }
+            else if(operations[i]=="D"){
+                string d=st.top();
+                int t=stoi(d)*2;
+                string sn=to_string(t);
+                st.push(sn);
+            }
+            else if(operations[i]=="C"){
+                st.pop();
+            }
+            else{
+                st.push(operations[i]);
+            }
+        }
+        int cnt=0;
+        while(st.size()>0){
+            int t=stoi(st.top());
+            cnt+=t;
+            st.pop();
+        }
+        return cnt;
+    }
+};
